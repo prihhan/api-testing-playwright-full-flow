@@ -14,11 +14,11 @@ import { OrderDto } from '../../dto/order-dto'
 import { StatusCodes } from 'http-status-codes'
 
 let jwt: string
-let courierJwt: string
+// let courierJwt: string
 
 test.beforeAll(async ({ request }) => {
   jwt = await fetchJwt(request) // student
-  courierJwt = await fetchCourierJwt(request) // courier
+  // courierJwt = await fetchCourierJwt(request) // courier
 })
 
 test('should log in and create an order using API helper', async ({ request }) => {
