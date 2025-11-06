@@ -34,4 +34,3 @@ test('create order and Delete order by id and get deleted order', async ({ reque
   await deleteOrder(request, jwt, orderId)
   await getDeletedOrderById(request, jwt, orderId)
 })
-
