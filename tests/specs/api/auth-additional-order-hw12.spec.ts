@@ -42,8 +42,8 @@ test('should create, delete, and retrieve a deleted order by ID', async ({ reque
 })
 
 test('should create an order, assign it, update status, verify updated data, and delete it', async ({
-                                                                                                      request,
-                                                                                                    }) => {
+  request,
+}) => {
   // Fetch tokens
   const jwt = await fetchJwt(request)
   const courierJwt = await fetchCourierJwt(request)
@@ -91,7 +91,9 @@ test('create two orders and get their ids', async ({ request }) => {
   console.log('Created order IDs:', orderId1, orderId2)
 })
 
-test('should delete an order and verify it no longer appears in GET /orders', async ({ request }) => {
+test('should delete an order and verify it no longer appears in GET /orders', async ({
+  request,
+}) => {
   const orderId = await createOrder(request, jwt)
   await deleteOrder(request, jwt, orderId)
   const response = await request.get('https://backend.tallinn-learning.ee/orders', {
